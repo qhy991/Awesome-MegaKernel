@@ -5,8 +5,8 @@
 ### A curated, evidence-first map of whole-model kernels, persistent runtimes, and deeply fused LLM systems
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--11--19-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
-[![Papers](https://img.shields.io/badge/Papers-35-green.svg)](#-research-papers--reports)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--11--28-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
+[![Papers](https://img.shields.io/badge/Papers-38-green.svg)](#-research-papers--reports)
 [![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-systems-repositories--artifacts)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-blogs--deep-dive-reading)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -36,7 +36,7 @@ coarse compute–communication barriers can dominate useful work.
 > persistent kernel or equivalent device-resident engine. Foundations and
 > adjacent work are labeled explicitly.
 
-**Last curated:** 2026-11-19. Titles, venues, code relationships, and artifact
+**Last curated:** 2026-11-28. Titles, venues, code relationships, and artifact
 limitations were checked against primary paper pages, canonical repositories,
 and first-party documentation.
 
@@ -153,7 +153,8 @@ timeline
             : Weave
     2026-10 : One Megakernel is Not Enough
             : Weights That Stay
-    2026-11 : MegaOps
+    2026-11 : GC-MoE SM120
+            : MegaOps
             : Regime-aware ASR megakernels
 ```
 <!-- CATALOG:TIMELINE:END -->
@@ -192,6 +193,8 @@ Layer- and subgraph-scale megakernels that jointly schedule expert computation, 
 
 | Work | Venue | First public | Code | Scope & contribution |
 | :--- | :---: | :---: | :---: | :--- |
+| [**GC-MoE on SM120: Overlapping Expert-Parallel Token Dispatch with Warp-Level FP8xFP4 Block-Scaled MMA on Consumer Blackwell**](https://arxiv.org/abs/2611.16219) | arXiv | 2026-11 | — | **Core** — Rebuilds a persistent Green-Context-partitioned MoE operator for consumer Blackwell SM120, overlapping expert-parallel token dispatch with warp-level block-scaled MMA.<br><sub>`MoE` `SM120` `FP8xFP4` `Persistent CUDA Graph`</sub> |
+| [**INC-MoE: Overlapping In-Network Collectives and Expert Computation for Expert-Parallel Mixture-of-Experts Inference**](https://arxiv.org/abs/2610.36339) | arXiv | 2026-10 | — | **Adjacent** — Offloads MoE dispatch and combine to switch-side multicast and reduction, overlapping the two collectives with expert computation across multiple nodes.<br><sub>`MoE` `In-Network Computing` `Expert Parallel` `Collective Overlap`</sub> |
 | [**MegaFlux: Skew-Resilient MoE Megakernels via Pipelined Expert Replication**](https://arxiv.org/abs/2610.00671) | arXiv | 2026-09 | — | **Core** — Makes hot-expert replication a runtime decision and pipelines replica-weight delivery and gradient reduction inside persistent MoE execution to reduce routing skew.<br><sub>`MoE` `Expert Replication` `Routing Skew`</sub> |
 | [**Mixture-of-Kittens: MoE Megakernel for NVL72s**](https://arxiv.org/abs/2609.36070) | arXiv | 2026-09 | [Code](https://github.com/cursor/mixture-of-kittens) | **Core** — Presents an NVL72 MoE training system with forward and backward megakernels, deterministic reductions, communication-compute overlap, and bounded activation replay.<br><sub>`MoE` `NVL72` `Training Megakernel`</sub> |
 | [**Weave: Fine-Grained Dynamic SM Scheduling in an MoE Megakernel for Compute-Communication Overlap**](https://arxiv.org/abs/2609.21483) | arXiv | 2026-09 | — | **Core** — Runs dispatch, expert computation, activation, and combine in one persistent megakernel, using a runtime cost model to partition SMs per layer and GPU and a temporal scheduler to reduce dependency bubbles.<br><sub>`MoE` `Expert Parallel` `Dynamic SM Scheduling` `Compute-Communication Overlap`</sub> |
@@ -223,6 +226,7 @@ Useful counterpoints and smaller-scope fusion work; these are not presented as w
 | Work | Venue | First public | Code | Scope & contribution |
 | :--- | :---: | :---: | :---: | :--- |
 | [**MegaOps: A Kernel Overlapping Framework with PyTorch-like Modularity and Megakernel Performance**](https://arxiv.org/abs/2611.16248) | arXiv | 2026-11 | — | **Adjacent** — Explores concurrent dependent-kernel execution as a modular alternative to one fused whole-model megakernel.<br><sub>`Kernel Overlap` `Modularity` `Framework`</sub> |
+| [**Cleave: Scaling Tensor Program Optimization via Decoupled Algebraic Search and Operator Scheduling**](https://arxiv.org/abs/2610.07742) | arXiv | 2026-10 | — | **Adjacent** — Decouples algebraic graph transformation from operator scheduling so compilers can search large fused-kernel spaces that are otherwise too expensive to explore jointly.<br><sub>`Compiler` `Superoptimization` `Operator Scheduling` `Fusion`</sub> |
 | [**Understanding GPU Megakernels: Why Residency Can Mislead**](https://arxiv.org/abs/2611.00495) | arXiv | 2026-10 | — | **Adjacent** — Reconstructs ThunderKittens and VDCores megakernels as separate kernels and shows when CTA residency overstates or obscures useful operator overlap.<br><sub>`Residency` `Programmatic Dependent Launch` `Counterpoint`</sub> |
 | [**Megakernel vs Wavefront GPU Path Tracing**](https://arxiv.org/abs/2605.27323) | arXiv | 2026-05 | — | **Adjacent** — A modern graphics comparison that helps separate the megakernel execution strategy from LLM-specific workloads.<br><sub>`Graphics` `Wavefront` `Cache Locality`</sub> |
 | [**VDCores: Resource Decoupled Programming and Execution for Asynchronous GPU**](https://arxiv.org/abs/2605.03190) | arXiv | 2026-05 | [Code](https://github.com/vdcores/vdcores) | **Adjacent** — Challenges monolithic orchestration for asynchronous GPU units and instead schedules dependency-connected micro-ops over resource-isolated virtual cores.<br><sub>`Micro-ops` `Async GPU` `Alternative`</sub> |

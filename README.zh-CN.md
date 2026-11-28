@@ -5,8 +5,8 @@
 ### 整模型内核、持久化运行时与深度融合 LLM 系统的证据优先精选图谱
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--11--19-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
-[![Papers](https://img.shields.io/badge/Papers-35-green.svg)](#-研究论文与报告)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--11--28-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
+[![Papers](https://img.shields.io/badge/Papers-38-green.svg)](#-研究论文与报告)
 [![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-系统仓库与制品)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-博客与深度阅读)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -27,7 +27,7 @@
 
 > **收录原则：**“很大/融合的 Kernel”并不足够。核心条目必须在持久化内核或等价设备常驻引擎中调度多个模型算子或通信阶段。基础工作和相邻工作会被显式标注。
 
-**最近整理：**2026-11-19。标题、会议、代码关系与制品限制均依据论文主页、官方仓库和第一方文档核验。
+**最近整理：**2026-11-28。标题、会议、代码关系与制品限制均依据论文主页、官方仓库和第一方文档核验。
 
 ### 快速结论
 
@@ -128,7 +128,8 @@ timeline
             : Weave
     2026-10 : One Megakernel is Not Enough
             : Weights That Stay
-    2026-11 : MegaOps
+    2026-11 : GC-MoE SM120
+            : MegaOps
             : 负载状态感知 ASR Megakernel
 ```
 <!-- CATALOG:TIMELINE:END -->
@@ -163,6 +164,8 @@ timeline
 
 | 工作 | 会议/来源 | 首次公开 | 代码 | 范围与贡献 |
 | :--- | :---: | :---: | :---: | :--- |
+| [**GC-MoE on SM120: Overlapping Expert-Parallel Token Dispatch with Warp-Level FP8xFP4 Block-Scaled MMA on Consumer Blackwell**](https://arxiv.org/abs/2611.16219) | arXiv | 2026-11 | — | **核心** — 面向消费级 Blackwell SM120 重构 Green Context 分区的持久化 MoE 算子，让专家并行 Token Dispatch 与 Warp 级块缩放 MMA 重叠执行。<br><sub>`MoE` `SM120` `FP8xFP4` `Persistent CUDA Graph`</sub> |
+| [**INC-MoE: Overlapping In-Network Collectives and Expert Computation for Expert-Parallel Mixture-of-Experts Inference**](https://arxiv.org/abs/2610.36339) | arXiv | 2026-10 | — | **相邻** — 把 MoE Dispatch 与 Combine 下沉到交换机多播和规约，并在多节点间将两类集合通信与专家计算相互重叠。<br><sub>`MoE` `In-Network Computing` `Expert Parallel` `Collective Overlap`</sub> |
 | [**MegaFlux: Skew-Resilient MoE Megakernels via Pipelined Expert Replication**](https://arxiv.org/abs/2610.00671) | arXiv | 2026-09 | — | **核心** — 把热点专家复制作为运行时决策，并在持久化 MoE 执行中流水化副本权重传输与梯度规约，以缓解路由偏斜造成的长尾。<br><sub>`MoE` `Expert Replication` `Routing Skew`</sub> |
 | [**Mixture-of-Kittens: MoE Megakernel for NVL72s**](https://arxiv.org/abs/2609.36070) | arXiv | 2026-09 | [代码](https://github.com/cursor/mixture-of-kittens) | **核心** — 提出面向 NVL72 的 MoE 训练系统，以前向与反向 Megakernel、确定性规约、算通重叠和受限激活重放支撑大规模 Scale-up 训练。<br><sub>`MoE` `NVL72` `Training Megakernel`</sub> |
 | [**Weave: Fine-Grained Dynamic SM Scheduling in an MoE Megakernel for Compute-Communication Overlap**](https://arxiv.org/abs/2609.21483) | arXiv | 2026-09 | — | **核心** — 在单个持久化 Megakernel 中执行 Dispatch、专家计算、激活与 Combine，并通过运行时成本模型按层、按 GPU 划分 SM，再用时间调度器减少依赖气泡。<br><sub>`MoE` `Expert Parallel` `Dynamic SM Scheduling` `Compute-Communication Overlap`</sub> |
@@ -194,6 +197,7 @@ timeline
 | 工作 | 会议/来源 | 首次公开 | 代码 | 范围与贡献 |
 | :--- | :---: | :---: | :---: | :--- |
 | [**MegaOps: A Kernel Overlapping Framework with PyTorch-like Modularity and Megakernel Performance**](https://arxiv.org/abs/2611.16248) | arXiv | 2026-11 | — | **相邻** — 以可并发的依赖 Kernel 执行探索 Megakernel 性能与框架模块化之间的折中，并未把所有算子合并为单个持久化内核。<br><sub>`Kernel Overlap` `Modularity` `Framework`</sub> |
+| [**Cleave: Scaling Tensor Program Optimization via Decoupled Algebraic Search and Operator Scheduling**](https://arxiv.org/abs/2610.07742) | arXiv | 2026-10 | — | **相邻** — 把代数图变换与算子调度解耦，使编译器能够搜索原先因联合搜索空间过大而难以处理的融合 Kernel 空间。<br><sub>`Compiler` `Superoptimization` `Operator Scheduling` `Fusion`</sub> |
 | [**Understanding GPU Megakernels: Why Residency Can Mislead**](https://arxiv.org/abs/2611.00495) | arXiv | 2026-10 | — | **相邻** — 将 ThunderKittens 与 VDCores Megakernel 重构为分离内核，分析 CTA 驻留何时会误判或掩盖真实的算子重叠收益。<br><sub>`Residency` `Programmatic Dependent Launch` `Counterpoint`</sub> |
 | [**Megakernel vs Wavefront GPU Path Tracing**](https://arxiv.org/abs/2605.27323) | arXiv | 2026-05 | — | **相邻** — 现代图形学场景中的对比研究，有助于把 Megakernel 执行策略与 LLM 特有负载区分开。<br><sub>`Graphics` `Wavefront` `Cache Locality`</sub> |
 | [**VDCores: Resource Decoupled Programming and Execution for Asynchronous GPU**](https://arxiv.org/abs/2605.03190) | arXiv | 2026-05 | [代码](https://github.com/vdcores/vdcores) | **相邻** — 针对异步 GPU 单元质疑单体式编排，改以依赖连接的 Micro-op 在资源隔离的 Virtual Core 上调度。<br><sub>`Micro-ops` `Async GPU` `Alternative`</sub> |

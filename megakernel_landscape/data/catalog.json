@@ -1,6 +1,6 @@
 {
-  "version": "0.6.0",
-  "updated": "2026-11-19",
+  "version": "0.7.0",
+  "updated": "2026-11-28",
   "categories": {
     "papers": [
       {
@@ -616,6 +616,50 @@
       "related": [],
       "timeline_label_en": "Regime-aware ASR megakernels",
       "timeline_label_zh": "负载状态感知 ASR Megakernel"
+    },
+    {
+      "id": "gc_moe_sm120",
+      "name": "GC-MoE on SM120: Overlapping Expert-Parallel Token Dispatch with Warp-Level FP8xFP4 Block-Scaled MMA on Consumer Blackwell",
+      "url": "https://arxiv.org/abs/2611.16219",
+      "venue": "arXiv",
+      "date": "2026-11",
+      "category": "moe_distributed",
+      "scope": "core",
+      "code": null,
+      "topics": ["MoE", "SM120", "FP8xFP4", "Persistent CUDA Graph"],
+      "summary_en": "Rebuilds a persistent Green-Context-partitioned MoE operator for consumer Blackwell SM120, overlapping expert-parallel token dispatch with warp-level block-scaled MMA.",
+      "summary_zh": "面向消费级 Blackwell SM120 重构 Green Context 分区的持久化 MoE 算子，让专家并行 Token Dispatch 与 Warp 级块缩放 MMA 重叠执行。",
+      "related": [],
+      "timeline_label_en": "GC-MoE SM120",
+      "timeline_label_zh": "GC-MoE SM120"
+    },
+    {
+      "id": "inc_moe",
+      "name": "INC-MoE: Overlapping In-Network Collectives and Expert Computation for Expert-Parallel Mixture-of-Experts Inference",
+      "url": "https://arxiv.org/abs/2610.36339",
+      "venue": "arXiv",
+      "date": "2026-10",
+      "category": "moe_distributed",
+      "scope": "adjacent",
+      "code": null,
+      "topics": ["MoE", "In-Network Computing", "Expert Parallel", "Collective Overlap"],
+      "summary_en": "Offloads MoE dispatch and combine to switch-side multicast and reduction, overlapping the two collectives with expert computation across multiple nodes.",
+      "summary_zh": "把 MoE Dispatch 与 Combine 下沉到交换机多播和规约，并在多节点间将两类集合通信与专家计算相互重叠。",
+      "related": []
+    },
+    {
+      "id": "cleave",
+      "name": "Cleave: Scaling Tensor Program Optimization via Decoupled Algebraic Search and Operator Scheduling",
+      "url": "https://arxiv.org/abs/2610.07742",
+      "venue": "arXiv",
+      "date": "2026-10",
+      "category": "adjacent",
+      "scope": "adjacent",
+      "code": null,
+      "topics": ["Compiler", "Superoptimization", "Operator Scheduling", "Fusion"],
+      "summary_en": "Decouples algebraic graph transformation from operator scheduling so compilers can search large fused-kernel spaces that are otherwise too expensive to explore jointly.",
+      "summary_zh": "把代数图变换与算子调度解耦，使编译器能够搜索原先因联合搜索空间过大而难以处理的融合 Kernel 空间。",
+      "related": []
     }
   ],
   "repos": [
