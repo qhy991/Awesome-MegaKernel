@@ -5,9 +5,9 @@
 ### 整模型内核、持久化运行时与深度融合 LLM 系统的证据优先精选图谱
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--11--28-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--04-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
 [![Papers](https://img.shields.io/badge/Papers-38-green.svg)](#-研究论文与报告)
-[![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-系统仓库与制品)
+[![Systems](https://img.shields.io/badge/Systems-28-orange.svg)](#-系统仓库与制品)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-博客与深度阅读)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -27,7 +27,7 @@
 
 > **收录原则：**“很大/融合的 Kernel”并不足够。核心条目必须在持久化内核或等价设备常驻引擎中调度多个模型算子或通信阶段。基础工作和相邻工作会被显式标注。
 
-**最近整理：**2026-11-28。标题、会议、代码关系与制品限制均依据论文主页、官方仓库和第一方文档核验。
+**最近整理：**2026-12-04。标题、会议、代码关系与制品限制均依据论文主页、官方仓库和第一方文档核验。
 
 ### 快速结论
 
@@ -268,6 +268,7 @@ timeline
 | [**DeepEP**](https://github.com/deepseek-ai/DeepEP)<br>![GitHub stars](https://img.shields.io/github/stars/deepseek-ai/DeepEP?style=flat-square&label=%E2%98%85) | 专家并行通信底座 | 开源；聚焦 CUDA/NVLink/RDMA | **基础** — 常用的 MoE 通信底座与对照系统；其本身并不是 Megakernel。 |
 | [**FlashInfer**](https://github.com/flashinfer-ai/flashinfer)<br>[文档](https://docs.flashinfer.ai/api/fused_moe.html#monomoe-single-kernel-block-fp8-sm90a)<br>![GitHub stars](https://img.shields.io/github/stars/flashinfer-ai/flashinfer?style=flat-square&label=%E2%98%85) | 生产级 LLM Serving 内核库；含 MonoMoE 路径 | Apache-2.0；覆盖多代 NVIDIA GPU | **基础** — 不是整模型系统，但 MonoMoE 可在一次 Launch 中融合路由、上投影、激活、下投影和归约。 |
 | [**FLUX**](https://github.com/bytedance/flux)<br>![GitHub stars](https://img.shields.io/github/stars/bytedance/flux?style=flat-square&label=%E2%98%85) | 细粒度计算-通信融合 | 开源；分布式 CUDA 内核 | **基础** — 用于 Collective 与 GEMM 重叠的相邻底座；作为基础组件收录，而非整模型持久化运行时。 |
+| [**syncsan**](https://github.com/ShreshthRajan/syncsan)<br>![GitHub stars](https://img.shields.io/github/stars/ShreshthRajan/syncsan?style=flat-square&label=%E2%98%85) | CUDA 内核跨线程块同步的数据竞争检测 | Apache-2.0 pip 包；基于 NVBit，在计算能力 7.5 及以上、CUDA 12 环境中运行未修改的 CUDA 程序 | **相邻** — 测试工具，本身不是 Megakernel：报告在 PTX 内存模型下未被任何屏障、fence、release/acquire 或异步拷贝等待排序的跨线程块访存，覆盖 Megakernel 依赖的跨 SM 交接；对抗模式会给竞争读取返回内存模型允许的过期值，以展示对输出的影响。 |
 | [**TileLang**](https://github.com/tile-ai/tilelang)<br>![GitHub stars](https://img.shields.io/github/stars/tile-ai/tilelang?style=flat-square&label=%E2%98%85) | Python Tile DSL 与编译器 | 开源；支持 NVIDIA 与 AMD 后端 | **基础** — PipeThreader 的公开代码载体和可复用 Task/Tile 编译底座；本身不是整模型 Megakernel。 |
 <!-- CATALOG:REPOS:END -->
 

@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-04",
+    "version": "v0.7.1",
+    "summary": "Added syncsan, a race detector for cross-block synchronization in CUDA kernels, as an adjacent building-block tool."
+  },
+  {
     "date": "2026-11-28",
     "version": "v0.7.0",
     "summary": "Added SM120 persistent MoE execution, in-network collective overlap, and decoupled compiler search as core or adjacent comparisons."

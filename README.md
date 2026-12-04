@@ -5,9 +5,9 @@
 ### A curated, evidence-first map of whole-model kernels, persistent runtimes, and deeply fused LLM systems
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--11--28-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--04-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
 [![Papers](https://img.shields.io/badge/Papers-38-green.svg)](#-research-papers--reports)
-[![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-systems-repositories--artifacts)
+[![Systems](https://img.shields.io/badge/Systems-28-orange.svg)](#-systems-repositories--artifacts)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-blogs--deep-dive-reading)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -36,7 +36,7 @@ coarse compute–communication barriers can dominate useful work.
 > persistent kernel or equivalent device-resident engine. Foundations and
 > adjacent work are labeled explicitly.
 
-**Last curated:** 2026-11-28. Titles, venues, code relationships, and artifact
+**Last curated:** 2026-12-04. Titles, venues, code relationships, and artifact
 limitations were checked against primary paper pages, canonical repositories,
 and first-party documentation.
 
@@ -298,6 +298,7 @@ Directly reused DSLs, tile primitives, synchronization, and communication substr
 | [**DeepEP**](https://github.com/deepseek-ai/DeepEP)<br>![GitHub stars](https://img.shields.io/github/stars/deepseek-ai/DeepEP?style=flat-square&label=%E2%98%85) | Expert-parallel communication substrate | Open source; CUDA/NVLink/RDMA focused | **Foundation** — A widely used MoE communication substrate and comparison point; it is not itself a megakernel. |
 | [**FlashInfer**](https://github.com/flashinfer-ai/flashinfer)<br>[Docs](https://docs.flashinfer.ai/api/fused_moe.html#monomoe-single-kernel-block-fp8-sm90a)<br>![GitHub stars](https://img.shields.io/github/stars/flashinfer-ai/flashinfer?style=flat-square&label=%E2%98%85) | Production LLM serving kernel library; MonoMoE path | Apache-2.0; broad NVIDIA generation coverage | **Foundation** — Not a whole-model system, but MonoMoE fuses routing, up projection, activation, down projection, and reduction into one launch. |
 | [**FLUX**](https://github.com/bytedance/flux)<br>![GitHub stars](https://img.shields.io/github/stars/bytedance/flux?style=flat-square&label=%E2%98%85) | Fine-grained computation-communication fusion | Open source; distributed CUDA kernels | **Foundation** — A neighboring substrate for overlapping collectives with GEMM; include it as a building block, not as a whole-model persistent runtime. |
+| [**syncsan**](https://github.com/ShreshthRajan/syncsan)<br>![GitHub stars](https://img.shields.io/github/stars/ShreshthRajan/syncsan?style=flat-square&label=%E2%98%85) | Race detection for cross-block synchronization in CUDA kernels | Apache-2.0 pip package; NVBit-based, runs unmodified CUDA programs on compute capability 7.5+ with CUDA 12 | **Adjacent** — A testing tool, not a megakernel: reports cross-block accesses that no barrier, fence, release/acquire, or async-copy wait orders under the PTX memory model, which covers the inter-SM handoffs megakernels rely on; an adversarial mode feeds racy loads stale values the model allows to show the effect on output. |
 | [**TileLang**](https://github.com/tile-ai/tilelang)<br>![GitHub stars](https://img.shields.io/github/stars/tile-ai/tilelang?style=flat-square&label=%E2%98%85) | Python tile DSL and compiler | Open source; NVIDIA and AMD backends | **Foundation** — The public code vehicle for PipeThreader and a reusable task/tile compiler substrate; not itself a whole-model megakernel. |
 <!-- CATALOG:REPOS:END -->
 
