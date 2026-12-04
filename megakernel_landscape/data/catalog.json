@@ -1,6 +1,6 @@
 {
-  "version": "0.7.0",
-  "updated": "2026-11-28",
+  "version": "0.7.1",
+  "updated": "2026-12-04",
   "categories": {
     "papers": [
       {
@@ -1065,6 +1065,20 @@
       "summary_en": "A concrete alternative to monolithic megakernel orchestration based on dependency-connected micro-operations.",
       "summary_zh": "以依赖连接的 Micro-operation 替代单体式 Megakernel 编排的具体方案。",
       "related": ["vdcores_paper"]
+    },
+    {
+      "id": "syncsan",
+      "name": "syncsan",
+      "url": "https://github.com/ShreshthRajan/syncsan",
+      "category": "building_blocks",
+      "scope": "adjacent",
+      "target_en": "Race detection for cross-block synchronization in CUDA kernels",
+      "target_zh": "CUDA 内核跨线程块同步的数据竞争检测",
+      "status_en": "Apache-2.0 pip package; NVBit-based, runs unmodified CUDA programs on compute capability 7.5+ with CUDA 12",
+      "status_zh": "Apache-2.0 pip 包；基于 NVBit，在计算能力 7.5 及以上、CUDA 12 环境中运行未修改的 CUDA 程序",
+      "summary_en": "A testing tool, not a megakernel: reports cross-block accesses that no barrier, fence, release/acquire, or async-copy wait orders under the PTX memory model, which covers the inter-SM handoffs megakernels rely on; an adversarial mode feeds racy loads stale values the model allows to show the effect on output.",
+      "summary_zh": "测试工具，本身不是 Megakernel：报告在 PTX 内存模型下未被任何屏障、fence、release/acquire 或异步拷贝等待排序的跨线程块访存，覆盖 Megakernel 依赖的跨 SM 交接；对抗模式会给竞争读取返回内存模型允许的过期值，以展示对输出的影响。",
+      "related": ["hazy_megakernels", "automegakernel_repo", "lucebox", "mirage_repo"]
     }
   ],
   "readings": [
