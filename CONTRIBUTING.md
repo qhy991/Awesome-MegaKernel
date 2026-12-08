@@ -94,11 +94,14 @@ qualitative contribution instead.
    reading kind, and timeline-label fields).
 4. Connect related papers, repositories, and readings through existing catalog
    IDs; do not duplicate an artifact to express a relationship.
-5. Bump `version` and `updated`, then prepend the same version/date to
+5. For papers, include `first_author`, `corresponding_author`, and `affiliation`
+   when the primary source states them. Use `-` when the paper does not state a
+   corresponding author; do not infer it from author order.
+6. Bump `version` and `updated`, then prepend the same version/date to
    `megakernel_landscape/data/changelog.json`.
-6. Run `make -C megakernel_landscape all` to regenerate both READMEs, count
+7. Run `make -C megakernel_landscape all` to regenerate both READMEs, count
    badges, curated dates, and the timeline.
-7. Keep one pull request to one coherent theme, such as a paper and its official
+8. Keep one pull request to one coherent theme, such as a paper and its official
    code.
 
 `catalog.json` is the source of truth. Do not hand-edit content between

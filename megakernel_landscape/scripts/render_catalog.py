@@ -124,10 +124,10 @@ def scope_and_summary(entry: dict[str, Any], lang: str) -> str:
 def render_papers(data: dict[str, Any], lang: str) -> str:
     lines: list[str] = []
     headers = {
-        "en": "| Work | Venue | First public | Code | Scope & contribution |",
-        "zh": "| 工作 | 会议/来源 | 首次公开 | 代码 | 范围与贡献 |",
+        "en": "| Work | First author | Corresponding author | Affiliation | Venue | First public | Code | Scope & contribution |",
+        "zh": "| 工作 | 第一作者 | 通讯作者 | 单位 | 会议/来源 | 首次公开 | 代码 | 范围与贡献 |",
     }
-    separator = "| :--- | :---: | :---: | :---: | :--- |"
+    separator = "| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |"
     code_label = "Code" if lang == "en" else "代码"
     for category in categories(data, "papers"):
         lines.extend(
@@ -150,6 +150,9 @@ def render_papers(data: dict[str, Any], lang: str) -> str:
                 + " | ".join(
                     [
                         title,
+                        escape_cell(entry.get("first_author") or "-"),
+                        escape_cell(entry.get("corresponding_author") or "-"),
+                        escape_cell(entry.get("affiliation") or "-"),
                         escape_cell(entry["venue"]),
                         entry["date"],
                         code,
