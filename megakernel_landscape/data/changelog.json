@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-12",
+    "version": "v0.7.2",
+    "summary": "Added FuseFlow as a core distributed mega-kernel system for generalized computation-communication overlap."
+  },
+  {
     "date": "2026-12-08",
     "version": "v0.7.1",
     "summary": "Added first-author, explicit-corresponding-author, and affiliation columns to paper tables and populated the recent 2611 entries."

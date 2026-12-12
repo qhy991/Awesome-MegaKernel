@@ -5,8 +5,8 @@
 ### 整模型内核、持久化运行时与深度融合 LLM 系统的证据优先精选图谱
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--08-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
-[![Papers](https://img.shields.io/badge/Papers-38-green.svg)](#-研究论文与报告)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--12-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
+[![Papers](https://img.shields.io/badge/Papers-39-green.svg)](#-研究论文与报告)
 [![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-系统仓库与制品)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-博客与深度阅读)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -27,7 +27,7 @@
 
 > **收录原则：**“很大/融合的 Kernel”并不足够。核心条目必须在持久化内核或等价设备常驻引擎中调度多个模型算子或通信阶段。基础工作和相邻工作会被显式标注。
 
-**最近整理：**2026-12-08。标题、会议、代码关系与制品限制均依据论文主页、官方仓库和第一方文档核验。
+**最近整理：**2026-12-12。标题、会议、代码关系与制品限制均依据论文主页、官方仓库和第一方文档核验。
 
 ### 快速结论
 
@@ -131,6 +131,7 @@ timeline
     2026-11 : GC-MoE SM120
             : MegaOps
             : 负载状态感知 ASR Megakernel
+    2026-12 : FuseFlow
 ```
 <!-- CATALOG:TIMELINE:END -->
 
@@ -164,6 +165,7 @@ timeline
 
 | 工作 | 第一作者 | 通讯作者 | 单位 | 会议/来源 | 首次公开 | 代码 | 范围与贡献 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| [**FuseFlow: Mega Kernel system for General and Efficient Computation and Communication Overlapping**](https://arxiv.org/abs/2612.16414) | Mingjun Zhang | Shuyong Zhu; Yujun Zhang | Institute of Computing Technology, Chinese Academy of Sciences; Infrawaves; Tsinghua University; Shanghai Innovation Institute | arXiv | 2026-12 | — | **核心** — 构建通用 Mega Kernel 系统，在张量并行 LLM 推理中重叠完整的计算与通信图，而不是只优化相邻 GEMM 与集合通信的成对重叠。<br><sub>`Mega Kernel` `Tensor Parallel` `Communication` `Compute Overlap`</sub> |
 | [**GC-MoE on SM120: Overlapping Expert-Parallel Token Dispatch with Warp-Level FP8xFP4 Block-Scaled MMA on Consumer Blackwell**](https://arxiv.org/abs/2611.16219) | Yong Li | - | Alibaba Inc. | arXiv | 2026-11 | — | **核心** — 面向消费级 Blackwell SM120 重构 Green Context 分区的持久化 MoE 算子，让专家并行 Token Dispatch 与 Warp 级块缩放 MMA 重叠执行。<br><sub>`MoE` `SM120` `FP8xFP4` `Persistent CUDA Graph`</sub> |
 | [**INC-MoE: Overlapping In-Network Collectives and Expert Computation for Expert-Parallel Mixture-of-Experts Inference**](https://arxiv.org/abs/2610.36339) | - | - | - | arXiv | 2026-10 | — | **相邻** — 把 MoE Dispatch 与 Combine 下沉到交换机多播和规约，并在多节点间将两类集合通信与专家计算相互重叠。<br><sub>`MoE` `In-Network Computing` `Expert Parallel` `Collective Overlap`</sub> |
 | [**MegaFlux: Skew-Resilient MoE Megakernels via Pipelined Expert Replication**](https://arxiv.org/abs/2610.00671) | - | - | - | arXiv | 2026-09 | — | **核心** — 把热点专家复制作为运行时决策，并在持久化 MoE 执行中流水化副本权重传输与梯度规约，以缓解路由偏斜造成的长尾。<br><sub>`MoE` `Expert Replication` `Routing Skew`</sub> |

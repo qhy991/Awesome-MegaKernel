@@ -5,8 +5,8 @@
 ### A curated, evidence-first map of whole-model kernels, persistent runtimes, and deeply fused LLM systems
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--08-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
-[![Papers](https://img.shields.io/badge/Papers-38-green.svg)](#-research-papers--reports)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--12-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
+[![Papers](https://img.shields.io/badge/Papers-39-green.svg)](#-research-papers--reports)
 [![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-systems-repositories--artifacts)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-blogs--deep-dive-reading)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -36,7 +36,7 @@ coarse compute–communication barriers can dominate useful work.
 > persistent kernel or equivalent device-resident engine. Foundations and
 > adjacent work are labeled explicitly.
 
-**Last curated:** 2026-12-08. Titles, venues, code relationships, and artifact
+**Last curated:** 2026-12-12. Titles, venues, code relationships, and artifact
 limitations were checked against primary paper pages, canonical repositories,
 and first-party documentation.
 
@@ -156,6 +156,7 @@ timeline
     2026-11 : GC-MoE SM120
             : MegaOps
             : Regime-aware ASR megakernels
+    2026-12 : FuseFlow
 ```
 <!-- CATALOG:TIMELINE:END -->
 
@@ -193,6 +194,7 @@ Layer- and subgraph-scale megakernels that jointly schedule expert computation, 
 
 | Work | First author | Corresponding author | Affiliation | Venue | First public | Code | Scope & contribution |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| [**FuseFlow: Mega Kernel system for General and Efficient Computation and Communication Overlapping**](https://arxiv.org/abs/2612.16414) | Mingjun Zhang | Shuyong Zhu; Yujun Zhang | Institute of Computing Technology, Chinese Academy of Sciences; Infrawaves; Tsinghua University; Shanghai Innovation Institute | arXiv | 2026-12 | — | **Core** — Builds a generalized mega-kernel system that overlaps complete computation and communication graphs for tensor-parallel LLM inference instead of optimizing pairwise GEMM and collective operations.<br><sub>`Mega Kernel` `Tensor Parallel` `Communication` `Compute Overlap`</sub> |
 | [**GC-MoE on SM120: Overlapping Expert-Parallel Token Dispatch with Warp-Level FP8xFP4 Block-Scaled MMA on Consumer Blackwell**](https://arxiv.org/abs/2611.16219) | Yong Li | - | Alibaba Inc. | arXiv | 2026-11 | — | **Core** — Rebuilds a persistent Green-Context-partitioned MoE operator for consumer Blackwell SM120, overlapping expert-parallel token dispatch with warp-level block-scaled MMA.<br><sub>`MoE` `SM120` `FP8xFP4` `Persistent CUDA Graph`</sub> |
 | [**INC-MoE: Overlapping In-Network Collectives and Expert Computation for Expert-Parallel Mixture-of-Experts Inference**](https://arxiv.org/abs/2610.36339) | - | - | - | arXiv | 2026-10 | — | **Adjacent** — Offloads MoE dispatch and combine to switch-side multicast and reduction, overlapping the two collectives with expert computation across multiple nodes.<br><sub>`MoE` `In-Network Computing` `Expert Parallel` `Collective Overlap`</sub> |
 | [**MegaFlux: Skew-Resilient MoE Megakernels via Pipelined Expert Replication**](https://arxiv.org/abs/2610.00671) | - | - | - | arXiv | 2026-09 | — | **Core** — Makes hot-expert replication a runtime decision and pipelines replica-weight delivery and gradient reduction inside persistent MoE execution to reduce routing skew.<br><sub>`MoE` `Expert Replication` `Routing Skew`</sub> |

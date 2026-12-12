@@ -1,6 +1,6 @@
 {
-  "version": "0.7.1",
-  "updated": "2026-12-08",
+  "version": "0.7.2",
+  "updated": "2026-12-12",
   "categories": {
     "papers": [
       {
@@ -675,6 +675,25 @@
       "summary_en": "Decouples algebraic graph transformation from operator scheduling so compilers can search large fused-kernel spaces that are otherwise too expensive to explore jointly.",
       "summary_zh": "把代数图变换与算子调度解耦，使编译器能够搜索原先因联合搜索空间过大而难以处理的融合 Kernel 空间。",
       "related": []
+    },
+    {
+      "id": "fuseflow",
+      "name": "FuseFlow: Mega Kernel system for General and Efficient Computation and Communication Overlapping",
+      "url": "https://arxiv.org/abs/2612.16414",
+      "venue": "arXiv",
+      "date": "2026-12",
+      "category": "moe_distributed",
+      "scope": "core",
+      "code": null,
+      "first_author": "Mingjun Zhang",
+      "corresponding_author": "Shuyong Zhu; Yujun Zhang",
+      "affiliation": "Institute of Computing Technology, Chinese Academy of Sciences; Infrawaves; Tsinghua University; Shanghai Innovation Institute",
+      "topics": ["Mega Kernel", "Tensor Parallel", "Communication", "Compute Overlap"],
+      "summary_en": "Builds a generalized mega-kernel system that overlaps complete computation and communication graphs for tensor-parallel LLM inference instead of optimizing pairwise GEMM and collective operations.",
+      "summary_zh": "构建通用 Mega Kernel 系统，在张量并行 LLM 推理中重叠完整的计算与通信图，而不是只优化相邻 GEMM 与集合通信的成对重叠。",
+      "related": [],
+      "timeline_label_en": "FuseFlow",
+      "timeline_label_zh": "FuseFlow"
     }
   ],
   "repos": [
