@@ -1,6 +1,6 @@
 {
-  "version": "0.7.2",
-  "updated": "2026-12-12",
+  "version": "0.7.3",
+  "updated": "2026-12-14",
   "categories": {
     "papers": [
       {
@@ -694,6 +694,63 @@
       "related": [],
       "timeline_label_en": "FuseFlow",
       "timeline_label_zh": "FuseFlow"
+    },
+    {
+      "id": "sillage",
+      "name": "Sillage: Fast Serving of Block-Diffusion Mixture-of-Experts Language Models",
+      "url": "https://arxiv.org/abs/2612.10463",
+      "venue": "arXiv",
+      "date": "2026-12",
+      "category": "moe_distributed",
+      "scope": "core",
+      "code": null,
+      "first_author": "Sungyoon Kim",
+      "corresponding_author": "-",
+      "affiliation": "Samsung SDS",
+      "topics": ["Diffusion LLM", "Expert Parallelism", "Megakernel", "LLM Serving"],
+      "summary_en": "A serving framework for block-diffusion MoE language models whose per-layer expert-parallel megakernel fuses Dispatch, expert computation, and Combine into one persistent kernel, so the MoE all-reduce disappears and the idle time from uneven expert load is refilled by running the shared expert and borrowing experts from the busiest GPU.",
+      "summary_zh": "面向块扩散 MoE 语言模型的推理框架，其每层的专家并行 Megakernel 将 Dispatch、专家计算与 Combine 融合进一个持久化内核，使 MoE all-reduce 消失，并通过运行共享专家、向最忙的 GPU 借调专家来填补专家负载不均带来的空闲时间。",
+      "related": [],
+      "timeline_label_en": "Sillage",
+      "timeline_label_zh": "Sillage"
+    },
+    {
+      "id": "ligermoe",
+      "name": "LigerMoE: Efficient Expert Parallelism via Warp-Specialized Communication-Compute Fusion",
+      "url": "https://arxiv.org/abs/2612.13720",
+      "venue": "arXiv",
+      "date": "2026-12",
+      "category": "moe_distributed",
+      "scope": "core",
+      "code": null,
+      "first_author": "Jari Kolehmainen",
+      "corresponding_author": "-",
+      "affiliation": "LinkedIn Inc",
+      "topics": ["Expert Parallelism", "Warp Specialization", "Communication-Compute Overlap", "MoE Training"],
+      "summary_en": "Presents persistent, fused forward- and backward-pass MoE kernels for expert parallelism that use warp specialization and RDMA to overlap all-to-all communication with computation, executing out of preallocated symmetric buffers so irregular expert routing still runs under CUDA Graphs.",
+      "summary_zh": "为专家并行提出持久化、融合的前向与反向 MoE 内核，用 warp specialization 与 RDMA 让 all-to-all 通信与计算重叠，并借助预分配的对称缓冲区使不规则的专家路由仍能在 CUDA Graph 下执行。",
+      "related": [],
+      "timeline_label_en": "LigerMoE",
+      "timeline_label_zh": "LigerMoE"
+    },
+    {
+      "id": "dualcol",
+      "name": "Dual-Column Tensor Parallelism for MoE Inference",
+      "url": "https://arxiv.org/abs/2612.16928",
+      "venue": "arXiv",
+      "date": "2026-12",
+      "category": "moe_distributed",
+      "scope": "core",
+      "code": null,
+      "first_author": "Guancheng Du",
+      "corresponding_author": "Guancheng Du",
+      "affiliation": "Tsinghua University; Beijing Jiaotong University; Peking University",
+      "topics": ["Tensor Parallel", "Expert Parallelism", "MoE Inference", "Load Balance"],
+      "summary_en": "Proposes a tensor-parallel MoE layout that splits both the up- and down-projections along their output columns, keeping the full contraction dimension for GEMM efficiency while placing communication where it overlaps compute and remaining inherently load-balanced.",
+      "summary_zh": "提出一种 MoE 张量并行布局，把 up-projection 与 down-projection 都沿输出列方向切分，保留完整的收缩维度以维持 GEMM 效率，同时把通信放在可与计算重叠的位置并天然保持负载均衡。",
+      "related": [],
+      "timeline_label_en": "DualCol TP",
+      "timeline_label_zh": "DualCol TP"
     }
   ],
   "repos": [

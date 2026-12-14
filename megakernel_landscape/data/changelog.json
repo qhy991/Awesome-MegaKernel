@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-14",
+    "version": "v0.7.3",
+    "summary": "Added Sillage, LigerMoE, and DualCol TP as core distributed MoE megakernel and expert-parallelism work covering diffusion serving, warp-specialized communication-compute fusion, and a dual-column tensor-parallel layout."
+  },
+  {
     "date": "2026-12-12",
     "version": "v0.7.2",
     "summary": "Added FuseFlow as a core distributed mega-kernel system for generalized computation-communication overlap."
