@@ -740,7 +740,7 @@
       "venue": "arXiv",
       "date": "2026-12",
       "category": "moe_distributed",
-      "scope": "core",
+      "scope": "adjacent",
       "code": null,
       "first_author": "Guancheng Du",
       "corresponding_author": "Guancheng Du",
