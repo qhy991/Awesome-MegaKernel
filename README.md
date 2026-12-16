@@ -1,25 +1,25 @@
 <div align="center">
 
-# 🚀 Awesome MegaKernel
+# ![Awesome MegaKernel](assets/banner.svg)
 
-### A curated, evidence-first map of whole-model kernels, persistent runtimes, and deeply fused LLM systems
+Research and implementations of **whole-model kernels**, persistent runtimes and distributed execution.
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--14-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
 [![Papers](https://img.shields.io/badge/Papers-42-green.svg)](#-research-papers--reports)
 [![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-systems-repositories--artifacts)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-blogs--deep-dive-reading)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[中文 README](README.zh-CN.md)
-
-[Introduction](#-introduction) · [Taxonomy](#-scope--taxonomy) · [Landscape](#-landscape) · [Chinese Survey](docs/megakernel-survey.zh-CN.md) · [Papers](#-research-papers--reports) · [Systems](#-systems-repositories--artifacts) · [Reading](#-blogs--deep-dive-reading) · [Contributing](#-contributing)
+**[中文](README.zh-CN.md) · [Taxonomy](#-scope--taxonomy) · [Timeline](#-landscape) · [Survey in Chinese](docs/megakernel-survey.zh-CN.md) · [Contribute](#-contributing)**
 
 </div>
 
----
-
 ## 📖 Introduction
+
+| Focus | Papers and code |
+| :--- | :--- |
+| **Models** | [Compilers and scheduling](#whole-model-kernels-compilers--persistent-runtimes) · [Runtimes](#whole-model-compilers-runtimes--artifacts) · [Hand-tuned kernels](#hand-tuned--model-specific-implementations) |
+| **MoE** | [Communication](#moe-distributed-execution--communication) · [Distributed kernels](#distributed-moe--communication-kernels) |
+| **Design limits** | [Foundations](#foundations) · [Adjacent work](#adjacent-work--design-boundaries) · [Building blocks](#enabling-runtimes--building-blocks) |
 
 **Awesome MegaKernel** tracks systems that move work normally split across many
 accelerator launches into one device-resident execution substrate. Depending on
@@ -40,6 +40,9 @@ coarse compute–communication barriers can dominate useful work.
 limitations were checked against primary paper pages, canonical repositories,
 and first-party documentation.
 
+<details>
+<summary><b>Research directions and trade-offs</b></summary>
+
 ### Quick takeaways
 
 - The field now has several distinct paths: **hand-written whole-model
@@ -57,6 +60,8 @@ and first-party documentation.
 - Megakernels are not universally better. Divergence, register pressure,
   instruction footprint, dynamic workloads, and asynchronous hardware units
   can favor wavefront or decoupled execution.
+
+</details>
 
 ### Related lists
 
@@ -121,11 +126,14 @@ The detailed definitions and evidence policy live in
 
 ---
 
-## 🗺️ Landscape
+## 🗺 Landscape
 
 The timeline uses the first public paper/artifact date, not the later conference
 year. It is generated from the catalog and intentionally shows only major
 milestones.
+
+<details>
+<summary><b>View the milestone timeline</b></summary>
 
 <!-- CATALOG:TIMELINE:START -->
 ```mermaid
@@ -162,6 +170,8 @@ timeline
             : Sillage
 ```
 <!-- CATALOG:TIMELINE:END -->
+
+</details>
 
 ---
 
@@ -247,6 +257,8 @@ Useful counterpoints and smaller-scope fusion work; these are not presented as w
 
 ---
 
+[↑ Back to index](#-introduction)
+
 ## 🧰 Systems, Repositories & Artifacts
 
 Artifact status is part of the entry. “Core” describes topical relevance, not
@@ -311,6 +323,8 @@ Directly reused DSLs, tile primitives, synchronization, and communication substr
 
 ---
 
+[↑ Back to index](#-introduction)
+
 ## 📖 Blogs & Deep-Dive Reading
 
 These are original project/author posts or clearly labeled case studies. Vendor
@@ -353,6 +367,8 @@ Useful context whose claims should be read with the stated hardware and artifact
 <!-- CATALOG:READINGS:END -->
 
 ---
+
+[↑ Back to index](#-introduction)
 
 ## 🧭 How to navigate the space
 

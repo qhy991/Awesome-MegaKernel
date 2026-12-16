@@ -1,25 +1,25 @@
 <div align="center">
 
-# 🚀 Awesome MegaKernel
+# ![Awesome MegaKernel](assets/banner.svg)
 
-### 整模型内核、持久化运行时与深度融合 LLM 系统的证据优先精选图谱
+整模型内核、持久化运行时与分布式执行的论文、代码和技术解读。
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--14-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
 [![Papers](https://img.shields.io/badge/Papers-42-green.svg)](#-研究论文与报告)
 [![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-系统仓库与制品)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-博客与深度阅读)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[English README](README.md)
-
-[简介](#-简介) · [范围与分类](#-范围与分类) · [领域图谱](#-领域图谱) · [文献综述](docs/megakernel-survey.zh-CN.md) · [论文](#-研究论文与报告) · [系统](#-系统仓库与制品) · [阅读](#-博客与深度阅读) · [贡献](#-贡献指南)
+**[English](README.md) · [分类](#-范围与分类) · [时间线](#-领域图谱) · [文献综述](docs/megakernel-survey.zh-CN.md) · [贡献](#-贡献指南)**
 
 </div>
 
----
-
 ## 📖 简介
+
+| 方向 | 论文与实现 |
+| :--- | :--- |
+| **整模型执行** | [编译与调度](#整模型内核编译器与持久化运行时) · [运行时](#整模型编译器运行时与制品) · [手写内核](#手写与模型专用实现) |
+| **多卡与 MoE** | [并行与通信](#moe分布式执行与通信) · [分布式内核](#分布式moe-与通信内核) |
+| **设计边界** | [基础工作](#基础工作) · [相邻工作](#相邻工作与设计边界) · [基础组件](#支撑型运行时与基础组件) |
 
 **Awesome MegaKernel** 追踪把原本分散在多次加速器 Launch 中的工作搬入单一设备常驻执行底座的系统。这个底座可能是静态调度的整模型内核、Kernel 内任务解释器、分布式 Tile 运行时，或运行在 GPU/其他加速器上的多算子 MoE 内核。
 
@@ -28,6 +28,9 @@
 > **收录原则：**“很大/融合的 Kernel”并不足够。核心条目必须在持久化内核或等价设备常驻引擎中调度多个模型算子或通信阶段。基础工作和相邻工作会被显式标注。
 
 **最近整理：**2026-12-14。标题、会议、代码关系与制品限制均依据论文主页、官方仓库和第一方文档核验。
+
+<details>
+<summary><b>研究路线与权衡</b></summary>
 
 ### 快速结论
 
@@ -47,6 +50,8 @@
 
 > 想沿着 CUDA、编译器、Profiling、推理系统到 MegaKernel 系统学习，可参见
 > [《知乎“算子优化”收藏夹调研》](docs/zhihu-kernel-reading-guide.zh-CN.md)。
+
+</details>
 
 ### 相关列表
 
@@ -98,9 +103,12 @@ flowchart LR
 
 ---
 
-## 🗺️ 领域图谱
+## 🗺 领域图谱
 
 时间线采用论文/制品首次公开的日期，而非后续会议年份；它由数据目录自动生成，并只展示主要里程碑。
+
+<details>
+<summary><b>展开关键工作时间线</b></summary>
 
 <!-- CATALOG:TIMELINE:START -->
 ```mermaid
@@ -137,6 +145,8 @@ timeline
             : Sillage
 ```
 <!-- CATALOG:TIMELINE:END -->
+
+</details>
 
 ---
 
@@ -218,6 +228,8 @@ timeline
 
 ---
 
+[↑ 返回索引](#-简介)
+
 ## 🧰 系统、仓库与制品
 
 每个条目都包含制品状态。“核心”只表示主题相关性，不代表可移植性、完整性或生产就绪程度。
@@ -281,6 +293,8 @@ timeline
 
 ---
 
+[↑ 返回索引](#-简介)
+
 ## 📖 博客与深度阅读
 
 这里优先收录原项目/作者文章，或明确标注的案例研究。厂商和项目方给出的性能结论仍然依赖具体配置。
@@ -322,6 +336,8 @@ timeline
 <!-- CATALOG:READINGS:END -->
 
 ---
+
+[↑ 返回索引](#-简介)
 
 ## 🧭 怎么选择入口
 
