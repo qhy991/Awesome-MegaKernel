@@ -15,6 +15,8 @@
 
 ## 📖 简介
 
+**[按问题对照阅读](#-研究论文与报告)** · [按实现选型](#-怎么选择入口)
+
 | 方向 | 论文与实现 |
 | :--- | :--- |
 | **整模型执行** | [编译与调度](#整模型内核编译器与持久化运行时) · [运行时](#整模型编译器运行时与制品) · [手写内核](#手写与模型专用实现) |
@@ -151,6 +153,14 @@ timeline
 ---
 
 ## 📚 研究论文与报告
+
+| 问题 | 对照阅读 |
+| :--- | :--- |
+| **融合边界** | [FlashFormer](https://arxiv.org/abs/2505.22758) · [One Megakernel is Not Enough](https://arxiv.org/abs/2610.35336) · [Why Residency Can Mislead](https://arxiv.org/abs/2611.00495)<br>哪些中间值能驻留片上？什么时候切分计算图能缩短关键路径？ |
+| **调度粒度** | [MPK](https://www.usenix.org/conference/osdi26/presentation/cheng) · [Event Tensor](https://proceedings.mlsys.org/paper_files/paper/2026/hash/53d3f45797970d323bd8a0d379c525aa-Abstract-Conference.html) · [Fleet](https://arxiv.org/abs/2604.15379)<br>谁负责分派任务？执行单元如何得知输入已就绪？ |
+| **路由偏斜** | [Weave](https://arxiv.org/abs/2609.21483) · [MegaFlux](https://arxiv.org/abs/2610.00671) · [RaMP](https://arxiv.org/abs/2604.26039)<br>专家负载变化时，系统会重分配计算单元、复制专家，还是切换执行方案？ |
+| **训练覆盖范围** | [FlashMoE](https://neurips.cc/virtual/2025/poster/119124) · [UniEP](https://arxiv.org/abs/2604.19241) · [Mixture-of-Kittens](https://arxiv.org/abs/2609.36070)<br>一次启动覆盖哪些前向、反向和通信步骤？哪些张量需要保留到反向？ |
+| **自动生成** | [AutoMegaKernel](https://arxiv.org/abs/2606.09682) · [Ada-MK](https://arxiv.org/abs/2605.11581) · [Nemotron Transcribe](https://arxiv.org/abs/2611.20095)<br>哪些条件能在运行前验证？哪些决策需要在目标设备上实测？ |
 
 存在正式出版页面时优先链接会议/出版社，否则链接 arXiv。只有当一手来源明确建立论文与代码的关系时才展示“代码”；不会把生态项目默认为论文官方实现。“首次公开”记录论文或制品最初出现的日期，因此可能早于会议年份。
 

@@ -15,6 +15,8 @@ Research and implementations of **whole-model kernels**, persistent runtimes and
 
 ## 📖 Introduction
 
+**[Compare papers by question](#-research-papers--reports)** · [Choose an implementation](#-how-to-navigate-the-space)
+
 | Focus | Papers and code |
 | :--- | :--- |
 | **Models** | [Compilers and scheduling](#whole-model-kernels-compilers--persistent-runtimes) · [Runtimes](#whole-model-compilers-runtimes--artifacts) · [Hand-tuned kernels](#hand-tuned--model-specific-implementations) |
@@ -176,6 +178,14 @@ timeline
 ---
 
 ## 📚 Research Papers & Reports
+
+| Question | Papers to compare |
+| :--- | :--- |
+| **Fusion boundary** | [FlashFormer](https://arxiv.org/abs/2505.22758) · [One Megakernel is Not Enough](https://arxiv.org/abs/2610.35336) · [Why Residency Can Mislead](https://arxiv.org/abs/2611.00495)<br>Which intermediate values stay on chip, and when does splitting the graph shorten the critical path? |
+| **Scheduling** | [MPK](https://www.usenix.org/conference/osdi26/presentation/cheng) · [Event Tensor](https://proceedings.mlsys.org/paper_files/paper/2026/hash/53d3f45797970d323bd8a0d379c525aa-Abstract-Conference.html) · [Fleet](https://arxiv.org/abs/2604.15379)<br>Who assigns work to a processor, and how does it learn that inputs are ready? |
+| **Routing skew** | [Weave](https://arxiv.org/abs/2609.21483) · [MegaFlux](https://arxiv.org/abs/2610.00671) · [RaMP](https://arxiv.org/abs/2604.26039)<br>As expert loads change, does the system move compute units, replicate experts or switch execution plans? |
+| **Training coverage** | [FlashMoE](https://neurips.cc/virtual/2025/poster/119124) · [UniEP](https://arxiv.org/abs/2604.19241) · [Mixture-of-Kittens](https://arxiv.org/abs/2609.36070)<br>Which forward, backward and communication steps share one launch? Which tensors survive until backward? |
+| **Automation** | [AutoMegaKernel](https://arxiv.org/abs/2606.09682) · [Ada-MK](https://arxiv.org/abs/2605.11581) · [Nemotron Transcribe](https://arxiv.org/abs/2611.20095)<br>What can be checked before execution, and which choices require measurements on the target device? |
 
 Paper links point to the publisher/conference page when available, otherwise to
 arXiv. A code link is shown only when the primary source establishes the
