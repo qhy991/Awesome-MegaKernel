@@ -4,9 +4,9 @@
 
 Research and implementations of **whole-model kernels**, persistent runtimes and distributed execution.
 
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--14-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--27-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
 [![Papers](https://img.shields.io/badge/Papers-42-green.svg)](#-research-papers--reports)
-[![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-systems-repositories--artifacts)
+[![Systems](https://img.shields.io/badge/Systems-29-orange.svg)](#-systems-repositories--artifacts)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-blogs--deep-dive-reading)
 
 **[中文](README.zh-CN.md) · [Taxonomy](#-scope--taxonomy) · [Timeline](#-landscape) · [Survey in Chinese](docs/megakernel-survey.zh-CN.md) · [Contribute](#-contributing)**
@@ -38,7 +38,7 @@ coarse compute–communication barriers can dominate useful work.
 > persistent kernel or equivalent device-resident engine. Foundations and
 > adjacent work are labeled explicitly.
 
-**Last curated:** 2026-12-14. Titles, venues, code relationships, and artifact
+**Last curated:** 2026-12-27. Titles, venues, code relationships, and artifact
 limitations were checked against primary paper pages, canonical repositories,
 and first-party documentation.
 
@@ -295,6 +295,8 @@ Concrete implementations optimized around a model family, accelerator, or deploy
 
 | Project | Target / role | Hardware & artifact status | Why it matters |
 | :--- | :--- | :--- | :--- |
+| [**voxtral-megakernel**](https://github.com/infinityscroll/voxtral-megakernel)<br>![GitHub stars](https://img.shields.io/github/stars/infinityscroll/voxtral-megakernel?style=flat-square&label=%E2%98%85) | Voxtral Mini 4B Realtime, batch-1 BF16 decode | MIT; CUDA source and RTX PRO 6000 Blackwell measurements | **Core** — One cooperative launch per cached audio tick covers all 26 text layers, KV updates, vocabulary projection and greedy selection. Includes CUDA Graph and layerwise controls. |
+| [**whisper-megakernel**](https://github.com/infinityscroll/whisper-megakernel)<br>![GitHub stars](https://img.shields.io/github/stars/infinityscroll/whisper-megakernel?style=flat-square&label=%E2%98%85) | Whisper large-v3, batch-1 FP16 decode | MIT; CUDA source and RTX PRO 6000 Blackwell measurements | **Core** — Fuses 32 cached decoder layers, including cross-attention, through raw logits. Keeps token selection outside the kernel and compares one launch with the same code run layer by layer. |
 | [**ClusterFusion**](https://github.com/xinhao-luo/ClusterFusion)<br>![GitHub stars](https://img.shields.io/github/stars/xinhao-luo/ClusterFusion?style=flat-square&label=%E2%98%85) | QKV + decode attention + output projection | Source and Python package; CUDA 12.4 / H100; repository has no clearly visible license | **Adjacent** — Reference implementation of attention-stage cluster collectives on Hopper; it does not provide a persistent whole-model runtime. |
 | [**HazyResearch Megakernels**](https://github.com/HazyResearch/Megakernels)<br>![GitHub stars](https://img.shields.io/github/stars/HazyResearch/Megakernels?style=flat-square&label=%E2%98%85) | Llama low-latency and tensor-parallel throughput demos | Open research code; H100/B200, compiler/environment sensitive | **Core** — Includes the original Llama-1B whole-forward kernel and an 8×H100 tensor-parallel Llama-70B throughput branch built with ThunderKittens. |
 | [**Lucebox**](https://github.com/Luce-Org/lucebox)<br>![GitHub stars](https://img.shields.io/github/stars/Luce-Org/lucebox?style=flat-square&label=%E2%98%85) | Local LLM serving with per-model megakernel paths | Open source; CUDA implementations under optimizations/megakernel | **Core** — A serving project with concrete model-specific persistent dispatch implementations rather than only a framework wrapper. |

@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-27",
+    "version": "v0.7.4",
+    "summary": "Added two model-specific CUDA implementations of cached speech decoder steps: Voxtral Mini 4B Realtime and Whisper large-v3."
+  },
+  {
     "date": "2026-12-14",
     "version": "v0.7.3",
     "summary": "Added Sillage, LigerMoE, and DualCol TP as core distributed MoE megakernel and expert-parallelism work covering diffusion serving, warp-specialized communication-compute fusion, and a dual-column tensor-parallel layout."
