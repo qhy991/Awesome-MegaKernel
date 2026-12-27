@@ -1,6 +1,6 @@
 {
-  "version": "0.7.3",
-  "updated": "2026-12-14",
+  "version": "0.7.4",
+  "updated": "2026-12-27",
   "categories": {
     "papers": [
       {
@@ -860,6 +860,36 @@
       "summary_en": "Extends the landscape beyond GPUs: attention, MLP, residuals, and cross-layer collectives execute in one megakernel invocation.",
       "summary_zh": "把版图扩展到 GPU 之外：Attention、MLP、Residual 与跨层 Collective 在一次 Megakernel 调用中执行。",
       "related": []
+    },
+    {
+      "id": "voxtral_megakernel",
+      "name": "voxtral-megakernel",
+      "url": "https://github.com/infinityscroll/voxtral-megakernel",
+      "date": "2026-12",
+      "category": "model_specific",
+      "scope": "core",
+      "target_en": "Voxtral Mini 4B Realtime, batch-1 BF16 decode",
+      "target_zh": "Voxtral Mini 4B Realtime，批大小为 1 的 BF16 解码",
+      "status_en": "MIT; CUDA source and RTX PRO 6000 Blackwell measurements",
+      "status_zh": "MIT；提供 CUDA 源码及 RTX PRO 6000 Blackwell 实测数据",
+      "summary_en": "One cooperative launch per cached audio tick covers all 26 text layers, KV updates, vocabulary projection and greedy selection. Includes CUDA Graph and layerwise controls.",
+      "summary_zh": "每个使用缓存的音频步只需一次协作式内核启动，覆盖全部 26 层文本解码器、KV 缓存更新、词表投影和贪心选词，并提供 CUDA Graph 与逐层启动对照。",
+      "related": ["whisper_megakernel", "regime_aware_megakernels"]
+    },
+    {
+      "id": "whisper_megakernel",
+      "name": "whisper-megakernel",
+      "url": "https://github.com/infinityscroll/whisper-megakernel",
+      "date": "2026-12",
+      "category": "model_specific",
+      "scope": "core",
+      "target_en": "Whisper large-v3, batch-1 FP16 decode",
+      "target_zh": "Whisper large-v3，批大小为 1 的 FP16 解码",
+      "status_en": "MIT; CUDA source and RTX PRO 6000 Blackwell measurements",
+      "status_zh": "MIT；提供 CUDA 源码及 RTX PRO 6000 Blackwell 实测数据",
+      "summary_en": "Fuses 32 cached decoder layers, including cross-attention, through raw logits. Keeps token selection outside the kernel and compares one launch with the same code run layer by layer.",
+      "summary_zh": "将包含交叉注意力的 32 层缓存解码与原始 logits 计算融合为一个内核，选词在内核外完成。使用相同代码比较单次启动与逐层启动。",
+      "related": ["voxtral_megakernel", "regime_aware_megakernels"]
     },
     {
       "id": "hazy_megakernels",

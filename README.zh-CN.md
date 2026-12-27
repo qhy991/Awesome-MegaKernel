@@ -4,9 +4,9 @@
 
 整模型内核、持久化运行时与分布式执行的论文、代码和技术解读。
 
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--14-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--27-blue.svg)](https://github.com/qhy991/Awesome-MegaKernel)
 [![Papers](https://img.shields.io/badge/Papers-42-green.svg)](#-研究论文与报告)
-[![Systems](https://img.shields.io/badge/Systems-27-orange.svg)](#-系统仓库与制品)
+[![Systems](https://img.shields.io/badge/Systems-29-orange.svg)](#-系统仓库与制品)
 [![Readings](https://img.shields.io/badge/Readings-19-blueviolet.svg)](#-博客与深度阅读)
 
 **[English](README.md) · [分类](#-范围与分类) · [时间线](#-领域图谱) · [文献综述](docs/megakernel-survey.zh-CN.md) · [贡献](#-贡献指南)**
@@ -29,7 +29,7 @@
 
 > **收录原则：**“很大/融合的 Kernel”并不足够。核心条目必须在持久化内核或等价设备常驻引擎中调度多个模型算子或通信阶段。基础工作和相邻工作会被显式标注。
 
-**最近整理：**2026-12-14。标题、会议、代码关系与制品限制均依据论文主页、官方仓库和第一方文档核验。
+**最近整理：**2026-12-27。标题、会议、代码关系与制品限制均依据论文主页、官方仓库和第一方文档核验。
 
 <details>
 <summary><b>研究路线与权衡</b></summary>
@@ -265,6 +265,8 @@ timeline
 
 | 项目 | 目标 / 角色 | 硬件与制品状态 | 价值 |
 | :--- | :--- | :--- | :--- |
+| [**voxtral-megakernel**](https://github.com/infinityscroll/voxtral-megakernel)<br>![GitHub stars](https://img.shields.io/github/stars/infinityscroll/voxtral-megakernel?style=flat-square&label=%E2%98%85) | Voxtral Mini 4B Realtime，批大小为 1 的 BF16 解码 | MIT；提供 CUDA 源码及 RTX PRO 6000 Blackwell 实测数据 | **核心** — 每个使用缓存的音频步只需一次协作式内核启动，覆盖全部 26 层文本解码器、KV 缓存更新、词表投影和贪心选词，并提供 CUDA Graph 与逐层启动对照。 |
+| [**whisper-megakernel**](https://github.com/infinityscroll/whisper-megakernel)<br>![GitHub stars](https://img.shields.io/github/stars/infinityscroll/whisper-megakernel?style=flat-square&label=%E2%98%85) | Whisper large-v3，批大小为 1 的 FP16 解码 | MIT；提供 CUDA 源码及 RTX PRO 6000 Blackwell 实测数据 | **核心** — 将包含交叉注意力的 32 层缓存解码与原始 logits 计算融合为一个内核，选词在内核外完成。使用相同代码比较单次启动与逐层启动。 |
 | [**ClusterFusion**](https://github.com/xinhao-luo/ClusterFusion)<br>![GitHub stars](https://img.shields.io/github/stars/xinhao-luo/ClusterFusion?style=flat-square&label=%E2%98%85) | QKV + Decode Attention + 输出投影 | 源码与 Python 包；CUDA 12.4 / H100；仓库暂未清晰展示许可证 | **相邻** — Hopper 上 Attention 阶段 Cluster Collective 的参考实现；不提供持久化整模型运行时。 |
 | [**HazyResearch Megakernels**](https://github.com/HazyResearch/Megakernels)<br>![GitHub stars](https://img.shields.io/github/stars/HazyResearch/Megakernels?style=flat-square&label=%E2%98%85) | Llama 低延迟与张量并行吞吐 Demo | 开源研究代码；H100/B200，对编译器与环境敏感 | **核心** — 包含原始 Llama-1B 整前向内核，以及基于 ThunderKittens 的 8×H100 张量并行 Llama-70B 吞吐分支。 |
 | [**Lucebox**](https://github.com/Luce-Org/lucebox)<br>![GitHub stars](https://img.shields.io/github/stars/Luce-Org/lucebox?style=flat-square&label=%E2%98%85) | 带模型专用 Megakernel 路径的本地 LLM 服务 | 开源；CUDA 实现位于 optimizations/megakernel | **核心** — 包含具体模型专用持久化 Dispatch 实现的服务项目，而非仅有框架封装。 |
